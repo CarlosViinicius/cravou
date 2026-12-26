@@ -1,8 +1,8 @@
 {
- "v": 2,
- "nota": "Monstrinhos, noite de jogos e muito mais",
+ "v": 3,
+ "nota": "Conserto da tela do grupo",
  "f": {
-  "app.html": "0e101056fd9f366703a7fc62fc2867e10703dffa456002f6cce5af754628bacb",
+  "app.html": "cb48eb064582eead1f62913461c093aedfadbea4612403d5c9e177f4ccc3a0b4",
   "atualiza.js": "c4b2417d1ed47a03dad449ffd08aff005b8d0e5fcbb7c64662addc52ee16f14d",
   "bicho.js": "ef3eca42a0397b62d24dd0abfd45a9496b29ff67b2db054300ce88bd207c628e",
   "clubes.js": "b03d17aa547e2d783515658821303b33afe896fa468f876b4641e384c26a4949",
@@ -10,7 +10,7 @@
   "craques.js": "504e0019291bc7a45d3ba300b52e05f418d53219aa15d9562b7fbfdbb7e90cba",
   "festa.js": "4e7c92fffff38f8e042634039666707312ea9b6a37226504356b9352f0514660",
   "festacont.js": "2639b9fcbd74f4213ff9f99c9536924f043654d01bab2ad0a22fc6bb53e3b14c",
-  "grupo.js": "e3e317492df4aa0c9af52c82b2647a2fb58c6c184abebccba6d54ea0de4d2bff",
+  "grupo.js": "ddb56a20c4fc3abce8ab4a52bd08e791c1056ea82260b237dd15b094b618f268",
   "impostor.js": "3d2c64b0590e2202e9880bb4834b74245d012625e430f4f86f44476ea1fd6119",
   "inicio.js": "2da9091e9b63ed3090a90876bcb710e14eb66fba4f9a6d58a414a7cc6256a117",
   "jogo.js": "f9fe39aa99a3a90a6eb57dd59af096c4a6cd802f608edff918217793ff46e0ed",
