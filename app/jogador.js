@@ -18,10 +18,10 @@ function pano(kit){const c=document.createElement('canvas');c.width=1024;c.heigh
   g.fillStyle=a;g.fillRect(0,0,1024,512)
   for(const x of[0,512]){g.save();g.beginPath();g.rect(x,0,512,512);g.clip()
     if(kit.r!=null)roupa(g,x,kit,kit.r,!x);else if(gol){g.globalAlpha=.16;g.fillStyle='#000';for(let i=0;i<9;i++){g.beginPath();g.moveTo(x-40,60+i*62);g.lineTo(x+256,20+i*62);g.lineTo(x+552,60+i*62);g.lineTo(x+552,84+i*62);g.lineTo(x+256,44+i*62);g.lineTo(x-40,84+i*62);g.fill()}g.globalAlpha=1}
-    else{g.fillStyle=b;g.globalAlpha=.95;g.fillRect(x,0,512,54);g.globalAlpha=1;g.fillRect(x+112,470,288,16);g.globalAlpha=.10;g.fillStyle='#000';for(let i=0;i<8;i++)if(i%2)g.fillRect(x+i*64,0,64,512);g.globalAlpha=1}
+    else{const o=kit.mod||0;g.fillStyle=b;if(o===2)for(let i=0;i<7;i++)g.fillRect(x+16+i*74,0,37,512);if(o===3)for(let i=0;i<5;i++)g.fillRect(x,96+i*92,512,42);if(o===4){g.beginPath();g.moveTo(x+90,0);g.lineTo(x+190,0);g.lineTo(x+440,512);g.lineTo(x+340,512);g.fill()}if(o===5)g.fillRect(x+(x?0:256),0,256,512);if(o===6)for(let q=0;q<8;q++)for(let i=0;i<8;i++)if((q+i)%2)g.fillRect(x+i*64,q*64,64,64);if(o===8){g.beginPath();g.moveTo(x,360);for(let i=0;i<4;i++)g.quadraticCurveTo(x+i*128+32,i%2?400:300,x+i*128+128,360);g.lineTo(x+512,512);g.lineTo(x,512);g.fill()}if(o===9){const q=g.createLinearGradient(0,120,0,512);q.addColorStop(0,a);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(x,0,512,512);g.fillStyle=b}g.globalAlpha=.95;if(o===0||o===7)g.fillRect(x,0,512,o?96:54);g.globalAlpha=1;g.fillRect(x+112,470,288,16);g.globalAlpha=.10;g.fillStyle='#000';for(let i=0;i<8;i++)if(i%2)g.fillRect(x+i*64,0,64,512);g.globalAlpha=1}
     g.restore()}
   if(kit.r==null){g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=t;g.lineJoin='round'
-  let f=46;const N=(nome||'').toUpperCase();g.font=`800 ${f}px Figtree,sans-serif`;while(g.measureText(N).width>206&&f>20)g.font=`800 ${--f}px Figtree,sans-serif`;g.fillText(N,768,176);g.font='800 206px Figtree,sans-serif';g.fillText(num,768,346)
+  if(!gol&&kit.mod>1&&kit.mod!==7){g.strokeStyle=a;g.lineWidth=26;const F=g.fillText.bind(g);g.fillText=(q,X,Y)=>{g.strokeText(q,X,Y);F(q,X,Y)}}let f=46;const N=(nome||'').toUpperCase();g.font=`800 ${f}px Figtree,sans-serif`;while(g.measureText(N).width>206&&f>20)g.font=`800 ${--f}px Figtree,sans-serif`;g.fillText(N,768,176);g.font='800 206px Figtree,sans-serif';g.fillText(num,768,346)
   g.font='800 62px Figtree,sans-serif';g.fillText(num,256,250);g.save();g.translate(316,170);g.beginPath();g.moveTo(-19,-22);g.lineTo(19,-22);g.lineTo(19,4);g.quadraticCurveTo(17,20,0,27);g.quadraticCurveTo(-17,20,-19,4);g.closePath();g.fillStyle=b;g.fill();g.lineWidth=4;g.strokeStyle=t;g.stroke();g.restore()}
   const x=new T.CanvasTexture(c);x.colorSpace=T.SRGBColorSpace;x.anisotropy=4;return x}
 function cria(lib,L,kit){T=lib;const G=malhas(),o={},raiz=new T.Group(),OS=[]
@@ -53,7 +53,7 @@ function cria(lib,L,kit){T=lib;const G=malhas(),o={},raiz=new T.Group(),OS=[]
   return{g:raiz,o,pose,ri,ponto:(k,s)=>o[k].getWorldPosition(s),solta(){lixo.forEach(x=>x.dispose());sk.dispose();raiz.removeFromParent()}}}
 
 /* Retratos: o mesmo jogador da cintura para cima, desenhado uma vez e guardado */
-const PR={feliz:{ca:[-.02,.10,.04],pe:[0,.12,0],mE:[.40,.86,.06],mD:[-.40,.86,.06],ri:1},
+const PR={jogo:{ca:[-.02,.10,.04],pe:[0,.12,0],mE:[.40,.86,.06],mD:[-.40,.86,.06],ri:1},feliz:{ca:[-.02,.10,.04],pe:[0,.12,0],mE:[.40,.86,.06],mD:[-.40,.86,.06],ri:1},
   festa:{ca:[-.16,0,0],pe:[-.10,0,0],mE:[.42,1.98,.06],mD:[-.42,1.98,.06],cE:[1,-.2,-.2],cD:[-1,-.2,-.2],ri:1},
   triste:{ca:[.42,-.08,.06],pe:[.12,0,0],pc:[.10,0,0],mE:[.36,.84,.12],mD:[-.36,.84,.12]},
   pensa:{ca:[.05,.20,.12],pe:[.02,.10,0],mE:[.10,1.24,.22],mD:[-.03,1.555,.185],cE:[1,-.6,0],cD:[-.7,-1,.1]},

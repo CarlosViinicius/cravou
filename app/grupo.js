@@ -23,7 +23,7 @@ function redeFirebase(){
 }
 /* Demonstração: mesmo comportamento, tudo neste aparelho, com três amigos de mentira */
 function redeDemo(){
-  let D={},O=[];const BOT={b1:{nome:'Bia',est:'j17242',num:7,tema:'azul'},b2:{nome:'Léo',est:'j33113',num:9,tema:'rubro'},b3:{nome:'Duda',est:'j54061',num:23,tema:'amarelo'}}
+  let D={},O=[];const BOT={b1:{nome:'Bia',est:'k17240',num:7,tema:'azul'},b2:{nome:'Léo',est:'k33133',num:9,tema:'rubro'},b3:{nome:'Duda',est:'k54050',num:23,tema:'amarelo'}}
   const solta=()=>O.forEach(([c,cb])=>cb(structuredClone(le(D,c)??null))),muda=(c,v)=>{D=poeEm(D,c,v);queueMicrotask(solta);robos(c,v);troco(c)}
   const semeia=c=>{const h=hoje(),R=semente(h*31+5);for(let d=h-6;d<=h;d++)for(const b in BOT){const o={};jogaveis().forEach(g=>{if(R()<(d===h?.45:.6))o[g]=20+(R()*9|0)*10});D=poeEm(D,`grupos/${c}/dias/${d}/${b}`,o)}}
   function robos(c,v){const m=c.match(/^grupos\/(\w+)\/(\w+)(?:\/(\w+))?/);if(!m)return;const GRP=m[1]
@@ -104,7 +104,7 @@ function grupoSimples(){const el=$('grupo'),nav=(navigator.userAgent.match(/Chro
   $('fR').onclick=()=>grupo();if($('fL'))$('fL').onclick=()=>manda(()=>NET.put(`grupos/${S.grupo}/sala`,{est:'lobby',jogo:'palavra'})).then(()=>grupo());if($('fS'))$('fS').onclick=()=>sai()}
 function grupoTela(){
   const el=$('grupo'),rol=el.scrollTop,cartao=(m,u,h)=>`<span class="cm">${bicho(u||'',m,h,1)}</span>`
-  if(!S.grupo){el.innerHTML=`<div class="campo vazio">${PALCO}${[[S.perfil,50,74,'festa'],[{tema:'azul',est:'j17242'},20,60,'feliz'],[{tema:'amarelo',est:'j54061'},80,60,'uau'],[{tema:'rosa',est:'j33113'},50,44,'feliz']].map(([p,x,y,h],i)=>`<div class="jgd" style="left:${x}%;top:${y}%;--i:${i};${rit()}">${cartao(p,'',h)}</div>`).join('')}</div>
+  if(!S.grupo){el.innerHTML=`<div class="campo vazio">${PALCO}${[[S.perfil,50,74,'festa'],[{tema:'azul',est:'k17240'},20,60,'feliz'],[{tema:'amarelo',est:'k54050'},80,60,'uau'],[{tema:'rosa',est:'k33133'},50,44,'feliz']].map(([p,x,y,h],i)=>`<div class="jgd" style="left:${x}%;top:${y}%;--i:${i};${rit()}">${cartao(p,'',h)}</div>`).join('')}</div>
     <h2 class="ct">Jogue com a turma</h2><p class="ct">Todo mundo recebe os mesmos desafios. Vejam quem foi melhor no dia ou joguem juntos, ao vivo.</p>${NET.demo?'<p class="dem">Demonstração: os amigos são de mentira até ligarmos o servidor.</p>':''}${erroG==='rede'?'<p class="dem">Sem conexão. Confira a internet.</p>':''}<div class="acoes"><button class="bt" id="gCria">Criar grupo</button><button class="bt s" id="gEntra">Tenho um código</button></div>`
     $('gCria').onclick=()=>abreG('cria');$('gEntra').onclick=()=>abreG('entra');return}
   if(!GRP){el.innerHTML=`<div class="vaz"><div class="giro"></div><p>${erroG?`Sem conexão com o servidor (${esc(erroG)}). Tentando de novo…`:'Entrando no grupo…'}</p><button class="lk" id="gSai">Sair do grupo</button></div>`;$('gSai').onclick=()=>sai();return}
