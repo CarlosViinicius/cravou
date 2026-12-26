@@ -1,8 +1,8 @@
 {
- "v": 7,
- "nota": "As camisas voltaram, com mais modelos e cores",
+ "v": 8,
+ "nota": "Perfil mais simples",
  "f": {
-  "app.html": "d53db1553ba9d060e7eb05ddb33fa8b48add31e5949791d3a430ae4c6fdf9e7b",
+  "app.html": "dd7b35eb9ef36f528bee5b424cd191617b332d178463a2532618a19ec9896c04",
   "atualiza.js": "f221e5c3e8241d3fae79de84d2d4b87f968385fa14bd6793fc0b21339a3f7c22",
   "bicho.js": "928354c6e92601421b6223a8f737cd5848a05b10eb4d0e6e78f59bdff539654c",
   "clubes.js": "b03d17aa547e2d783515658821303b33afe896fa468f876b4641e384c26a4949",
@@ -22,7 +22,7 @@
   "novos.js": "324d42eb86071a39a70c6364dd83d6711677f4b5e9a6a4062c04177e18dd8fea",
   "palavras.js": "988872b6dddcffc86baf64734c9685a2fff5d9924916543db0081da82a8f10d9",
   "penalti.js": "bd85baac5f828ea314d96ee0dbfb4afa54034de20e87eab3813f4b556cdee231",
-  "perfil.js": "22964b29eb55d379ff85a8d3f83d05a2e5e007ea70edd67ae921d29cda4c55db",
+  "perfil.js": "0010c769a4fbac40e5922b05dfa6018259f22294704b7ec5c2dc6305d920f990",
   "quiz.js": "a324b22c35abacab2d3d9b486aa5010869b85c87e8e828e48502be62ebdb8f81",
   "tres.js": "ab9f8809870bd15d715f7e5cfaf828d039bf15a3dc40f9fc9e709cb96402b868",
   "turma.js": "d2705c536699c2682e99eb2ae79501da3829b634747233a4215a564087510675"
