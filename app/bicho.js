@@ -18,6 +18,9 @@ function bicho(u,m,humor='feliz'){
   const t=TEMAS[m?.tema]||TEMAS.verde,c=t[1]==='#1b1a20'?'#5b5866':t[1],k=t[3]==='#17161b'||t[3]==='#ffffff'?'#fff':t[3],[a,o,p,r]=dePessoa(u,m)
   return`<svg class="bic h-${humor}" viewBox="0 0 100 100" aria-hidden="true"><path d="${CORPOS[a]}" fill="${c}" stroke="#17161b" stroke-width="3.500" stroke-linejoin="round"/><path d="M22 62q0-24 13-31" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>${olhosB(o,humor)}${BOCAS[humor]||BOCAS.feliz}${ROSTOS[r]}${TOPOS[p].replaceAll('K',k).replaceAll('C',c)}${humor==='sono'?'<g class="zz" fill="#fff" stroke="#17161b" stroke-width="1" font-weight="800"><text x="80" y="24" font-size="20">z</text><text x="93" y="8" font-size="15">z</text></g>':''}</svg>`}
 
+// O mesmo monstrinho visto por trás
+function bichoCostas(u,m){const t=TEMAS[m?.tema]||TEMAS.verde,c=t[1]==='#1b1a20'?'#5b5866':t[1],k=t[3]==='#17161b'||t[3]==='#ffffff'?'#fff':t[3],[a,,p]=dePessoa(u,m);return`<svg class="bic" viewBox="0 0 100 100" aria-hidden="true"><path d="${CORPOS[a]}" fill="${c}" stroke="#17161b" stroke-width="3.500" stroke-linejoin="round"/><path d="M50 62a11 11 0 1 0 .1 0z" fill="#0000" stroke="#17161b" stroke-opacity=".0"/><path d="M42 80q8 7 16 0" fill="none" stroke="#17161b" stroke-opacity=".35" stroke-width="3.500" stroke-linecap="round"/><path d="M22 62q0-24 13-31" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>${TOPOS[p].replaceAll('K',k).replaceAll('C',c)}</svg>`}
+
 /* Tela inicial: o seu monstrinho recebe você e reage */
 let heroi={h:'',m:'',t:0}
 function estadoH(nf,tot){const h=new Date().getHours(),n=S.perfil.nome?', '+esc(S.perfil.nome):'',D=S.dias,ult=D.ult,H=hoje()

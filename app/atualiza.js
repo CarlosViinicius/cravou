@@ -6,7 +6,7 @@ let otaT=0,otaVai=false
 // achou(nota) avisa que existe versão nova; anda(0 a 1) conta o quanto já baixou
 async function buscaNova(achou,anda){
   if(!otaLig()||otaVai||Date.now()-otaT<20*6e4)return false;otaVai=true;otaT=Date.now()
-  try{const r=await fetch(OTA_URL+'versao.json?'+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)return false;const M=await r.json(),pron=+(localStorage.cravou_nova||0)
+  try{const r=await fetch(OTA_URL+'versao.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return false;const M=await r.json(),pron=+(localStorage.cravou_nova||0)
     if(!(M.v>window.CRAVOU_V)||M.v<=pron||M.v===+(localStorage.cravou_ruim||0)||!M.f?.['app.html'])return false
     const dentro=achou?.(M.nota)
     const tem=await(await fetch('versao.json')).json().catch(()=>({f:{}})),velho=(await otaBanco('readonly',s=>s.get('pacote')))||{t:{}},T={},L=Object.keys(M.f).filter(n=>tem.f?.[n]!==M.f[n]);let k=0
@@ -27,4 +27,7 @@ function avisaNova(nota){const mostra=()=>{if(tela||document.querySelector('.cer
 // Abriu e funcionou: a versão atual está aprovada
 setTimeout(()=>{if(typeof S==='object'&&document.querySelector('#casa .jg,#adv *,#grupo *,#perfil *')){localStorage.removeItem('cravou_teste');if(!window.ABRIU_AGORA)buscaNova()}},3500)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>buscaNova(),1500)})
+// Botão do Perfil: procura na hora e diz o que aconteceu
+async function procuraJa(b){otaT=0;b.disabled=true;b.textContent='Procurando…';const ok=await buscaNova(()=>{b.textContent='Baixando…';return true},p=>b.textContent=`Baixando ${Math.round(p*100)}%`)
+  if(ok||+(localStorage.cravou_nova||0)>window.CRAVOU_V){b.textContent='Pronto! Abrindo…';setTimeout(()=>{try{sessionStorage.setItem('abriu','fim')}catch{}location.replace('index.html')},500);return}b.disabled=false;b.textContent=otaT<Date.now()-1e4?'Sem internet. Tentar de novo':`Você já está na versão mais nova (${window.CRAVOU_V})`}
 abreBaixando()

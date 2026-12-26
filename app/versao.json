@@ -1,10 +1,10 @@
 {
- "v": 4,
- "nota": "Grupo consertado",
+ "v": 5,
+ "nota": "Pênaltis x1 e grupo consertado",
  "f": {
-  "app.html": "e2709d47fc1bbe207e8a07f7154dd34cf2142765a9f0f7667a2ee7d82ef1cec0",
-  "atualiza.js": "c4b2417d1ed47a03dad449ffd08aff005b8d0e5fcbb7c64662addc52ee16f14d",
-  "bicho.js": "74919a316a0a36508340de2382600a275ab94b7a6b20e71eefb790f6ead98a40",
+  "app.html": "e447d9a0f0b756cb9fdca03ceec281c347a8b28d453795bc16c9e1fbb2ca03ef",
+  "atualiza.js": "f221e5c3e8241d3fae79de84d2d4b87f968385fa14bd6793fc0b21339a3f7c22",
+  "bicho.js": "2175390f5892f4d6a43a65599a039fe5f32a0500cb28f67451e284ba33352b3a",
   "clubes.js": "b03d17aa547e2d783515658821303b33afe896fa468f876b4641e384c26a4949",
   "conteudo.js": "bdbd0499239d68b45468a7e0b3761a8c061c8554d24494fd08d426549dbfb621",
   "craques.js": "504e0019291bc7a45d3ba300b52e05f418d53219aa15d9562b7fbfdbb7e90cba",
@@ -19,7 +19,8 @@
   "noite.js": "3e52241a41fd81f86f29af063afb4a1ee0d14556bbcf47256671843d2b7def62",
   "novos.js": "324d42eb86071a39a70c6364dd83d6711677f4b5e9a6a4062c04177e18dd8fea",
   "palavras.js": "988872b6dddcffc86baf64734c9685a2fff5d9924916543db0081da82a8f10d9",
-  "perfil.js": "717f178f31fe68462b08e9a7c4c82b59c4594b382d3c8fbcfc14990edb5f5395",
+  "penalti.js": "19f995d6d5d50bf4b080ea83b1400ae0c98007864f0d68da574034b54a3abf93",
+  "perfil.js": "cfdbc3ef815ca7ac971c77ef9e502786052be37a27cf46f93cae09ff5f29946f",
   "quiz.js": "a324b22c35abacab2d3d9b486aa5010869b85c87e8e828e48502be62ebdb8f81",
   "turma.js": "5db306f0147fa0883043b5c462670a1b1e019ba46293d09f6d35fa3bfc824e4d"
  }
