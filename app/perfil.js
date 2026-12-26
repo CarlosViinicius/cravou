@@ -18,7 +18,7 @@ const camisa=(p,_,h)=>bicho('',p,h)
 const NIVEIS=[[0,'Várzea','#8a6a4a'],[400,'Amador','#7b8794'],[1200,'Sub-20','#1473a8'],[2500,'Reserva','#157a4c'],[4500,'Titular','#6b3fa0'],[7500,'Craque','#c8501a'],[12000,'Ídolo','#b8232c'],[18000,'Seleção','#d99a10']]
 function nivel(x){let i=NIVEIS.findLastIndex(n=>x>=n[0]);const a=NIVEIS[i],b=NIVEIS[i+1];return{i,nome:a[1],cor:a[2],prox:b?.[1],falta:b?b[0]-x:0,pc:b?Math.round((x-a[0])/(b[0]-a[0])*100):100}}
 let XPU=0
-function ganhaXp(n){const a=nivel(S.xp).i;XPU=n;S.xp+=n;const b=nivel(S.xp);if(b.i>a){filaM.push(['nivel',b.nome,b.prox?`Próximo nível: ${b.prox}`:'Você chegou ao topo',b.cor,'estrela',null,'Subiu de nível']);mostraMed()}}
+function ganhaXp(n,g){rkSoma(g,n);const a=nivel(S.xp).i;XPU=n;S.xp+=n;const b=nivel(S.xp);if(b.i>a){filaM.push(['nivel',b.nome,b.prox?`Próximo nível: ${b.prox}`:'Você chegou ao topo',b.cor,'estrela',null,'Subiu de nível']);mostraMed()}}
 
 /* Aviso do dia no celular (só no app instalado) */
 const AV=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins?.LocalNotifications:null
@@ -45,17 +45,17 @@ const MEDS=[['primeira','Estreia','Termine seu primeiro jogo do dia','#1c9a62','
  ['turma','Chama a turma','Entre em um grupo','#1593a5','gente',()=>!!S.grupo],['venceu','Dono da rodada','Vença uma partida em grupo','#d8423a','taca',()=>!!S.vitG]]
 const medalha=(m,on)=>`<svg class="md ${on?'on':''}" viewBox="0 0 64 74" style="--c:${m[3]}" aria-hidden="true"><path class="ft" d="M18 44l-6 26 11-5 8 8 4-24zM46 44l6 26-11-5-8 8-4-24z"/><circle class="di" cx="32" cy="30" r="27"/><circle class="an" cx="32" cy="30" r="21.500"/><g class="sb" transform="translate(16 14)">${SIM[m[4]]}</g></svg>`
 let filaM=[]
-function medalhas(){for(const m of MEDS)if(S.med[m[0]]==null&&m[5]()){S.med[m[0]]=hoje();filaM.push(m)}if(filaM.length){salva();mostraMed()}}
+function medalhas(){for(const m of MEDS)if(S.med[m[0]]==null&&m[5]()){S.med[m[0]]=hoje();filaM.push(m)}raroNovo();if(filaM.length){salva();mostraMed()}}
 // O aviso espera a comemoração do jogo passar
 function mostraMed(){if(document.querySelector('.avm'))return;setTimeout(function vai(){const m=filaM.shift();if(!m)return;const e=document.createElement('div');e.className='avm';e.setAttribute('role','status');e.setAttribute('popover','manual');e.innerHTML=`${medalha(m,1)}<div><small>${m[6]||'Medalha nova'}</small><b>${m[1]}</b><span>${m[2]}</span></div>`;document.body.append(e);try{e.showPopover()}catch{}toca([[659,0,.09],[784,.09,.09],[988,.18,.09],[1319,.27,.25]]);vibra([20,40,20]);setTimeout(()=>{e.classList.add('sai');setTimeout(()=>{e.remove();vai()},350)},3000)},2300)}
 
 function perfil(){
   const P=S.perfil,T=todos(),v=T.filter(x=>x.ok).length,pt=T.reduce((a,x)=>a+(x.pt??(x.ok?60:0)),0),mx=Math.max(0,...DIARIOS.map(g=>st(g).max)),seq=S.dias.ult!==null&&S.dias.ult>=hoje()-1?S.dias.seq:0
   const J=DIARIOS.map(g=>{const L=jogosDe(g);return{g,n:L.length,m:L.length?Math.round(L.reduce((a,x)=>a+(x.pt??(x.ok?60:0)),0)/L.length):0}}).filter(x=>x.n).sort((a,b)=>b.m-a.m),nm=MEDS.filter(m=>S.med[m[0]]!=null).length
-  const M=pecas(P.est)||pecas(P.est=sorteiaB()),ab=perfil.ab==='marca'?'marca':'modelo',ix=ORDP.indexOf(ab),nms=ab==='marca'?MARCAS:MODELOS,troc=(i,n)=>codP(M.map((x,q)=>q===i?n:x))
+  const M=pecas(P.est)||pecas(P.est=sorteiaB()),ab=perfil.ab==='marca'?'marca':'modelo',ix=ORDP.indexOf(ab),nms=ab==='marca'?MARCAS:[...MODELOS.slice(0,10),...RAROS.map(x=>x[1])],troc=(i,n)=>codP(M.map((x,q)=>q===i?n:x))
   $('perfil').innerHTML=`<div class="palc" style="--c:${(TEMAS[P.tema]||TEMAS.verde)[1]}"><button id="pCam" aria-label="Cutucar a sua camisa">${bicho('',P,perfil.h||'feliz')}</button><button id="pDado" aria-label="Sortear uma camisa">🎲</button></div>
   <div class="nmN"><input id="pNome" maxlength="14" autocomplete="off" placeholder="Seu nome" aria-label="Seu nome" value="${esc(P.nome)}"><label>Nº <input id="pNum" inputmode="numeric" maxlength="2" aria-label="Número da camisa" value="${esc(P.num)}"></label></div>
-  <section class="edi"><div class="seg" id="mAb">${['modelo','marca'].map(k=>`<button data-k="${k}" aria-pressed="${k===ab}">${PARTES[k][0]}</button>`).join('')}</div><div class="pcs cmP" id="pcs">${nms.map((x,n)=>`<button data-n="${n}" aria-pressed="${M[ix]===n}">${bicho('',{...P,est:troc(ix,n)})}<span>${x}</span></button>`).join('')}</div></section>
+  <section class="edi"><div class="seg" id="mAb">${['modelo','marca'].map(k=>`<button data-k="${k}" aria-pressed="${k===ab}">${PARTES[k][0]}</button>`).join('')}</div><div class="pcs cmP" id="pcs">${nms.map((x,n)=>{const r=n>9?RAROS[n-10]:null,l=r&&!r[3]();return`${n===10?'<h3>Raras</h3>':''}<button data-n="${n}" aria-pressed="${M[ix]===n}" class="${l?'trv':''} ${r?'rar':''}">${bicho('',{...P,est:troc(ix,n)})}<span>${l?'🔒 ':''}${x}</span></button>`}).join('')}</div></section>
   <section><h2>Cores</h2><div class="tms" id="tms">${Object.entries(TEMAS).map(([k,t])=>`<button data-t="${k}" aria-pressed="${k===P.tema}" aria-label="${t[0]}" title="${t[0]}"><i style="background:linear-gradient(135deg,${t[1]} 50%,${t[3]} 50%)"></i></button>`).join('')}</div></section>
   <div class="nm">${[[T.length,'jogos'],[T.length?Math.round(v/T.length*100)+'%':'0%','vitórias'],[seq,'dias seguidos'],[pt.toLocaleString('pt-BR'),'pontos']].map(([a,b],i)=>`<div style="--i:${i}"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
   ${(N=>`<div class="cnv" style="--c:${N.cor}"><div class="em"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.500l4.100 8.800 9.600 1.200-7.100 6.600 1.900 9.500L16 23.900l-8.500 4.700 1.900-9.500-7.100-6.600 9.600-1.200z"/></svg></div><div><small>Nível ${N.i+1}</small><b>${N.nome}</b><div class="br"><i style="width:${N.pc}%"></i></div><span>${N.prox?`Faltam ${N.falta.toLocaleString('pt-BR')} pontos para ${N.prox}`:'Você chegou ao topo'}</span></div></div>`)(nivel(S.xp))}
@@ -66,7 +66,7 @@ function perfil(){
   $('pNome').onchange=e=>{P.nome=e.target.value.trim().slice(0,14);mudou()};$('pNum').onchange=e=>{P.num=Math.max(0,Math.min(99,parseInt(e.target.value)||0));mudou();perfil()};$('pCam').onclick=()=>{perfil.h=['uau','festa','feliz','pensa'][Math.random()*4|0];toca([[330+Math.random()*200,0,.06],[560,.07,.1]]);vibra(12);const b=$('pCam');b.innerHTML=bicho('',P,perfil.h);b.classList.remove('pul2');b.offsetWidth;b.classList.add('pul2')}
   $('pDado').onclick=()=>{const q=pecas(sorteiaB());P.est=codP([M[0],M[1],M[2],q[3],q[4]]);P.tema=Object.keys(TEMAS)[Math.random()*Object.keys(TEMAS).length|0];aplicaTema();perfil.h='uau';som('pista');vibra(20);mudou();perfil();$('pCam').classList.add('pul2')}
   $('mAb').onclick=e=>{const k=e.target.dataset.k;if(k){perfil.ab=k;som('tec');perfil()}}
-  $('pcs').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;P.est=troc(ix,n);perfil.h='feliz';som('pista');vibra(10);mudou();perfil();$('pCam').classList.add('pul2')}
+  $('pcs').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(n>9&&!RAROS[n-10][3]()){som('erro');treme(b);return fala(`${RAROS[n-10][2]} para liberar`,2600)}P.est=troc(ix,n);perfil.h='feliz';som('pista');vibra(10);mudou();perfil();$('pCam').classList.add('pul2')}
   if($('pUp'))$('pUp').onclick=e=>procuraJa(e.currentTarget)
   if(AV){$('avB').onclick=()=>{som('tec');ligaAviso(S.aviso?null:'12:00')};const h=$('avH');if(h)h.onchange=()=>{if(h.value)ligaAviso(h.value)}}
   $('tms').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t){P.tema=t;som('pista');vibra(10);aplicaTema();mudou();perfil()}}

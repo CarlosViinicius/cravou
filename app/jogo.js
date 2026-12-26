@@ -80,7 +80,7 @@ function partida(g){
 }
 
 /* Navegação */
-const PAGS={grupo:'Grupo',perfil:'Perfil'}
+const PAGS={grupo:'Grupo',ranking:'Ranking',perfil:'Perfil'}
 let pag=''
 function rota(){
   MOD[tela]?.sai?.()
@@ -88,14 +88,14 @@ function rota(){
   const antes=tela,g=location.hash.slice(1);tela=JOGOS[g]&&(g!=='desafio'||S.livre.desafio)?g:'';pag=tela?'':PAGS[g]?g:'casa'
   document.querySelectorAll('dialog[open]').forEach(d=>d.id!=='dImg'&&d.close());$('fala').textContent='';trava=ruim=false;zera()
   const L=LETRAS.includes(tela);document.body.className=tela?'emjogo j-'+tela:'lob pg-'+pag;delete document.body.dataset.et;document.body.style.setProperty('--ac',JOGOS[ABAS.includes(tela)||tela==='desafio'?'palavra':tela]?.cor||'')
-  $('casa').hidden=pag!=='casa';$('grupo').hidden=pag!=='grupo';$('perfil').hidden=pag!=='perfil';$('nav').hidden=!!tela;document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href').slice(1)===(pag==='casa'?'':pag)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('pal').hidden=$('tec').hidden=!L;$('adv').hidden=!tela||L
+  $('casa').hidden=pag!=='casa';$('grupo').hidden=pag!=='grupo';$('perfil').hidden=pag!=='perfil';$('ranking').hidden=pag!=='ranking';if(typeof MUS!=='undefined')MUS.ve();$('nav').hidden=!!tela;document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href').slice(1)===(pag==='casa'?'':pag)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('pal').hidden=$('tec').hidden=!L;$('adv').hidden=!tela||L
   $('bVolta').hidden=!tela;$('bStats').hidden=!DIARIOS.includes(tela);$('bAjuda').hidden=!tela;$('bLuz').hidden=$('bSom').hidden=pag!=='casa'
   $('tit').textContent=tela?JOGOS[tela].nome:PAGS[pag]||APP
   const ab=ABAS.includes(tela);$('abas').hidden=!ab;if(ab){S.aba=tela;$('abas').innerHTML=ABAS.map(a=>`<button data-a="${a}" aria-pressed="${a===tela}">${JOGOS[a].aba}</button>`).join('')}
   $('adv').className='rola g-'+tela+(tela==='craque'?' craque':'')
   const vis=$(!tela?pag:L?'pal':'adv');if(vis!==ultima){ultima?.classList.remove('entra');if(ultima&&!voo&&!(antes&&pag==='casa'&&!parado()))vis.classList.add('entra');ultima=vis}vis.scrollTop=0
   if(!tela&&pag==='casa'){casa();if(antes)voltaCartao(antes);return}
-  if(!tela)return pag==='perfil'?perfil():grupo()
+  if(!tela)return pag==='perfil'?perfil():pag==='ranking'?abreRanking():grupo()
   if(tela==='sentido'&&!window.SENTIDO){$('adv').innerHTML='<p>Carregando palavras…</p>'
     const s=document.createElement('script');s.src='sentido.js';s.onload=()=>{prepara();if(tela==='sentido')rota()};s.onerror=()=>{s.remove();$('adv').innerHTML='<p>Não carregou. Volte e tente de novo.</p>'};document.body.append(s);return}
   if(FIG[tela]&&!FIG[tela].tem().length){j=null;$('bStats').hidden=true;$('adv').innerHTML='<div class="vaz"><p><b>Faltam os escudos dos clubes.</b></p><p>Adicione imagens para jogar. O nome do arquivo diz quem é, como <b>santos.png</b>.</p><button class="bt" id="bAdd">Adicionar imagens</button></div>';$('bAdd').onclick=abreImg;return}
@@ -250,7 +250,7 @@ function envia(){
     if(tela==='infinito'&&g){trava=true;festa();return setTimeout(()=>{if(j!==eu)return;trava=false;segue();desenha();const m=$('pal');m.classList.remove('troca');m.offsetWidth;m.classList.add('troca')},1300)}
     termina(eu,g?1400:300)},1150)
 }
-const segue=()=>{const n=j.n+1;ganhaXp(20);S.livre.infinito=j=saiu('infinito',cria('infinito'));j.n=n;salva()}
+const segue=()=>{const n=j.n+1;ganhaXp(20,'infinito');S.livre.infinito=j=saiu('infinito',cria('infinito'));j.n=n;salva()}
 function festa(soConfete){
   vibra([30,60,30,60,80]);som('vence');if(!soConfete){const c=document.createElement('div');c.className='carimbo';c.setAttribute('role','status');c.innerHTML='<b>Cravou!</b>';c.onanimationend=e=>{if(e.target===c)c.remove()};document.body.append(c);setTimeout(()=>c.remove(),1700)}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
@@ -262,7 +262,7 @@ const termina=(eu,ms)=>{if(eu.sala)return SALA.terminou(eu);if(venceu(tela,eu)){
 const guarda=(g,p)=>{(S.hist[p.dia]??={})[g]={n:p.p.length,ok:venceu(g,p),r:resp(g,p),pt:pontos(g,p)}}
 function conta(){
   if(j.sala)return
-  if(tela!=='infinito'&&tela!=='impostor')ganhaXp(pontos(tela,j))
+  if(tela!=='infinito'&&tela!=='impostor')ganhaXp(pontos(tela,j),tela)
   medalhas()
   if(j.dia==null)return
   const t=st(tela),dd=S.dias
@@ -451,7 +451,7 @@ function migra(x){
   if(!(x.lista>=3))for(const L of[x.dia,x.livre||{}]){const p=L.craque;if(Array.isArray(p?.p)&&p.p.length>=6&&!p.p.includes(p.alvo))p.desistiu=true}
   // Lista 4: carreiras corrigidas mudaram o número de chances; o que já tinha acabado continua acabado
   if(!(x.lista>=4)){const p=x.dia.craque;if(p&&x.hist?.[p.dia]?.craque&&Array.isArray(p.p)&&!p.p.includes(p.alvo))p.desistiu=true;if(x.livre)delete x.livre.craque}
-  return{lista:4,dia:bom(x.dia),livre:bom(x.livre),st:x.st||{},rec:x.rec||0,aba:ABAS.includes(x.aba)?x.aba:undefined,sec:SECOES.some(y=>y[0]===x.sec)?x.sec:'Palavras',moedas:x.moedas||0,bolas:Array.isArray(x.bolas)?x.bolas:['classica'],bola:x.bola||'classica',temaI:x.temaI||0,semDica:!!x.semDica,recM:x.recM&&typeof x.recM==='object'?x.recM:{},nomesI:Array.isArray(x.nomesI)&&x.nomesI.length>2?x.nomesI:undefined,mudo:!!x.mudo,viu:x.viu||{},dias:x.dias||{ult:null,seq:0},hist:x.hist||{},med:x.med||{},perfil:{nome:'',num:10,tema:'verde',modo:'auto',est:'mangas',...x.perfil},grupo:x.grupo||null,grupoR:x.grupoR,catS:Array.isArray(x.catS)?x.catS:undefined,vitG:x.vitG||0,aviso:x.aviso||null,xp:x.xp??Object.values(x.hist||{}).flatMap(h=>Object.values(h)).reduce((a,h)=>a+(h.pt??(h.ok?60:0)),0),vis:x.vis&&typeof x.vis==='object'?Object.fromEntries(Object.entries(x.vis).filter(([,v])=>Array.isArray(v))):{}}
+  return{lista:4,dia:bom(x.dia),livre:bom(x.livre),st:x.st||{},rec:x.rec||0,aba:ABAS.includes(x.aba)?x.aba:undefined,sec:SECOES.some(y=>y[0]===x.sec)?x.sec:'Palavras',moedas:x.moedas||0,bolas:Array.isArray(x.bolas)?x.bolas:['classica'],bola:x.bola||'classica',temaI:x.temaI||0,semDica:!!x.semDica,recM:x.recM&&typeof x.recM==='object'?x.recM:{},nomesI:Array.isArray(x.nomesI)&&x.nomesI.length>2?x.nomesI:undefined,mudo:!!x.mudo,viu:x.viu||{},dias:x.dias||{ult:null,seq:0},hist:x.hist||{},med:x.med||{},perfil:{nome:'',num:10,tema:'verde',modo:'auto',est:'mangas',...x.perfil},grupo:x.grupo||null,grupoR:x.grupoR,catS:Array.isArray(x.catS)?x.catS:undefined,vitG:x.vitG||0,ultV:x.ultV||0,rk:x.rk&&x.rk.geral?x.rk:undefined,vs:x.vs&&typeof x.vs==='object'?x.vs:undefined,camp:Array.isArray(x.camp)?x.camp:undefined,tgs:Array.isArray(x.tgs)?x.tgs:undefined,tgM:x.tgM,semMus:!!x.semMus,rarV:Array.isArray(x.rarV)?x.rarV:undefined,aviso:x.aviso||null,xp:x.xp??Object.values(x.hist||{}).flatMap(h=>Object.values(h)).reduce((a,h)=>a+(h.pt??(h.ok?60:0)),0),vis:x.vis&&typeof x.vis==='object'?Object.fromEntries(Object.entries(x.vis).filter(([,v])=>Array.isArray(v))):{}}
 }
 function inicia(d){
   const le=k=>{try{return migra(JSON.parse(localStorage.getItem(k)))}catch{return null}}
