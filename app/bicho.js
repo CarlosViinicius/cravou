@@ -7,8 +7,8 @@ const ROSTOS=['',`<g fill="#ffffff55" ${PK}><circle cx="35" cy="52" r="15"/><cir
 const PARTES={corpo:['Corpo',CORPOS.length],olho:['Olhos',6],topo:['Cabeça',TOPOS.length],rosto:['Rosto',ROSTOS.length]},ORDP=['corpo','olho','topo','rosto'],TRAVA={topo:{9:3,10:5,11:6}}
 const pecas=est=>{const m=/^m([0-9a-z]{4})$/.exec(est||'');return m?[...m[1]].map((c,i)=>Math.min(parseInt(c,36),PARTES[ORDP[i]][1]-1)):null},codP=L=>'m'+L.map(n=>n.toString(36)).join('')
 const sorteiaB=()=>{const z=n=>Math.random()*n|0;return codP([z(8),z(6),1+z(8),Math.random()<.45?0:z(8)])}
-const dePessoa=(u,m)=>pecas(m?.est)||(h=>[h%8,(h>>4)%6,1+(h>>8)%8,(h>>12)%3?0:(h>>14)%8])(hashU(u||(m?.nome||'')+(m?.num??'')+(m?.tema||'')))
-function olhosB(t,h){const L=[[35,65],[50],[28,50,72],[35,65],[35,65],[36,64]][t],y=52,r=[11,15,8.5,11,11,14][t]+(h==='uau'?2:0),dx=h==='pensa'?r*.36:0,dy=h==='pensa'?-r*.36:0,p=h==='uau'?r*.34:r*.5
+const dePessoa=(u,m)=>pecas(m?.est)||(h=>[h%8,(h>>>4)%6,1+(h>>>8)%8,(h>>>12)%3?0:(h>>>14)%8])(hashU(u||(m?.nome||'')+(m?.num??'')+(m?.tema||'')))
+function olhosB(t,h){t=t>=0&&t<6?t:0;const L=[[35,65],[50],[28,50,72],[35,65],[35,65],[36,64]][t],y=52,r=[11,15,8.5,11,11,14][t]+(h==='uau'?2:0),dx=h==='pensa'?r*.36:0,dy=h==='pensa'?-r*.36:0,p=h==='uau'?r*.34:r*.5
   if(h==='sono')return L.map(x=>`<path d="M${x-r*.7} ${y+1}q${r*.7} ${r*.6} ${r*1.4} 0" fill="none" stroke="#17161b" stroke-width="4" stroke-linecap="round"/>`).join('')
   if(h==='festa')return L.map(x=>`<path d="M${x-r*.75} ${y+4}q${r*.75} ${-r*1.2} ${r*1.5} 0" fill="none" stroke="#17161b" stroke-width="4.500" stroke-linecap="round"/>`).join('')
   return L.map((x,i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#17161b" stroke-width="3"/><circle class="pu" cx="${x+dx}" cy="${y+dy}" r="${p}" fill="#17161b"/>${t===3&&h!=='uau'?`<path d="M${x-r} ${y-1}a${r} ${r} 0 0 1 ${2*r} 0z" fill="#17161b"/>`:''}${t===4&&h!=='uau'?`<path d="M${x-12} ${y-(i?9:17)}L${x+12} ${y-(i?17:9)}" stroke="#17161b" stroke-width="5" stroke-linecap="round"/>`:''}`).join('')}

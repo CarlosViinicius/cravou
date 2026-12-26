@@ -157,7 +157,7 @@ if(viu&&viu!=='fim')a.remove();else{if(viu==='fim')a.style.setProperty('--t','.7
 d.innerHTML=[...n].map((l,i)=>`<span style="--i:${i};--m:${Math.abs(i-2.5)-.5};--c:${c[i%6]}${c[i%6]==='#f0b429'?';--k:#17161b':''}">${l}</span>`).join('')+'<svg class="bl1" viewBox="0 -60 34 94"><g><circle cx="17" cy="17" r="16" fill="#fff"/><path fill="#17161b" d="M17 10l6.700 4.900-2.600 7.800h-8.200l-2.600-7.800zM17 1l4 2.500-4 3-4-3zM32.300 13l-1 4.500-3.800-2.800 1.500-4.500zM1.700 13l3.300-2.800 1.500 4.500-3.800 2.800zM26.500 29.500l-4.500.5 1.500-4.500h4.500zM7.500 29.500L6 25.500h4.500l1.500 4.500z"/></g></svg>'
 d.insertAdjacentHTML('beforeend','<em class="on"></em><em class="on"></em>'+Array.from({length:26},(_,i)=>{const r=i/26*6.283,v=120+i*37%130;return `<u style="background:${['#1c9a62','#f0b429','#2456c7','#d8423a','#fff'][i%5]};--x:${(Math.cos(r)*v).toFixed()}px;--y:${(Math.sin(r)*v+50).toFixed()}px;--g:${i*97%720-360}deg"></u>`}).join('')+'<svg class="mk ab1" viewBox="232 262 570 510" aria-hidden="true"><path class="c" d="M614 396A190 190 0 1 0 614 664" fill="none" stroke="currentColor" stroke-width="100" stroke-linecap="round"/><path d="M410 520l88 88 236-262" fill="none" stroke="var(--fu,var(--pri))" stroke-width="136" stroke-linecap="round" stroke-linejoin="round"/><path class="v" d="M410 520l88 88 236-262" fill="none" stroke="var(--mk,var(--sec))" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/></svg>');a.onclick=()=>a.remove();a.onanimationend=e=>{if(e.animationName==='sobeP')a.remove()}}}
 </script>
-<script>window.CRAVOU_V=3</script>
+<script>window.CRAVOU_V=4</script>
 <script src="atualiza.js"></script>
 
 <style>

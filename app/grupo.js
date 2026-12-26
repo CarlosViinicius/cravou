@@ -63,6 +63,7 @@ async function liga(c){
   try{EU=await NET.uid()}catch{erroG='rede';if(pag==='grupo')grupo();setTimeout(()=>{if(S.grupo===c&&!parar)liga(c)},8000);return}
   parar?.();erroG='';parar=NET.ouve('grupos/'+c,o=>{erroG='';if(!o)return;const an=GRP;reagiu(an,o);const mv=o.membros?.[EU]?.visto;GRP=o;try{veRoleta(an?1:undefined)}catch(e){console.warn(e)}if(tela&&j?.sala)setTimeout(()=>{if(tela&&j?.sala)MOD[tela]?.rede?.()});if(!NET.demo&&mv&&mv!==meuV){if(meuV||an)DESV=mv-Date.now();meuV=mv}try{mudou(an)}catch(e){console.warn(e);falhaG=String(e?.stack||e).slice(0,200)}if(pag==='grupo')grupo()},e=>{erroG=e;if(e==='negado'){sai(true);fala('Você não está mais nesse grupo')}else if(pag==='grupo')grupo()})
   const bate=()=>{if(!document.hidden&&S.grupo)NET.put(`grupos/${c}/membros/${EU}/visto`,NET.demo?Date.now():{'.sv':'timestamp'}).catch(()=>{})};clearInterval(pulso);pulso=setInterval(bate,25000);document.addEventListener('visibilitychange',bate)
+  if(!NET.demo)NET.patch(`grupos/${c}/membros/${EU}`,eu()).catch(()=>{})
   const h=hoje(),H=S.hist[h];if(H)for(const g in H)if(H[g].pt!=null)NET.put(`grupos/${c}/dias/${h}/${EU}/${g}`,H[g].pt).catch(()=>{})
 }
 async function cria2(nome){const c=codigo();EU=await NET.uid();await NET.put(`grupos/${c}/dono`,EU);await NET.put(`grupos/${c}/nome`,nome);await entra(c)}
