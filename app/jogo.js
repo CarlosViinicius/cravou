@@ -94,7 +94,7 @@ function rota(){
   $('tit').textContent=tela?JOGOS[tela].nome:PAGS[pag]||APP
   const ab=ABAS.includes(tela);$('abas').hidden=!ab;if(ab){S.aba=tela;$('abas').innerHTML=ABAS.map(a=>`<button data-a="${a}" aria-pressed="${a===tela}">${JOGOS[a].aba}</button>`).join('')}
   $('adv').className='rola g-'+tela+(tela==='craque'?' craque':'')
-  const vis=$(!tela?pag:L?'pal':'adv');if(vis!==ultima){ultima?.classList.remove('entra');if(ultima&&!voo&&!(antes&&pag==='casa'&&!parado()))vis.classList.add('entra');ultima=vis}vis.scrollTop=0
+  const vis=$(!tela?pag:L?'pal':'adv');if(vis!==ultima){ultima?.classList.remove('entra');if(ultima&&!voo&&!(antes&&pag==='casa'&&!parado()))vis.classList.add('entra');ultima=vis}vis.scrollTop=antes&&pag==='casa'?rolC:0
   if(!tela&&pag==='casa'){casa();if(antes)voltaCartao(antes);return}
   if(!tela)return pag==='perfil'?perfil():pag==='ranking'?abreRanking():grupo()
   if(tela==='sentido'&&!window.SENTIDO){$('adv').innerHTML='<p>Carregando palavras…</p>'
@@ -104,7 +104,7 @@ function rota(){
   if(j.dia!=null&&!j.sala&&fim(tela,j)){const eu=j;setTimeout(()=>{if(j===eu&&tela&&!document.querySelector('dialog[open]'))mostraFim()},380)}
   // Na primeira vez em cada jogo, explica como funciona
   if(!S.viu[tela]){S.viu[tela]=1;salva();if(tela==='dupla')fala('Cada palpite vale para as duas palavras',3500);else if(tela==='infinito')fala('Acertou, vem outra na hora',3500)
-    else if(tela!=='desafio'&&!j.p.length&&!S.st[tela])setTimeout(()=>{if(tela&&!document.querySelector('dialog[open]'))$('bAjuda').click()},450)}
+    else if(tela!=='desafio'&&!j.p.length&&!S.st[tela])setTimeout(()=>{if(tela&&!document.querySelector('dialog[open]'))$('bAjuda').click()},700)}
 }
 const vai=g=>{veio=true;som('abre');location.hash=g}
 // O cartão gira, cresce e vira a tela do jogo; na volta, a tela encolhe até o cartão
@@ -113,8 +113,32 @@ const parado=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||!documen
 function capa(b){const d=document.createElement('div'),f=getComputedStyle(b);d.className='voo';d.setAttribute('aria-hidden','true');d.style.cssText=`--f:${f.backgroundColor};--t:${f.color}`
   d.innerHTML=`<div class="gi"><div class="fr">${b.querySelector('.ar').outerHTML}<b>${b.querySelector('b').textContent}</b></div><div class="vs">${b.querySelector('.ar').outerHTML}<b>${b.querySelector('b').textContent}</b></div></div>`;return d}
 const caixa=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'22px'}),cheia=()=>({left:0,top:0,width:innerWidth+'px',height:innerHeight+'px',borderRadius:0})
+/* A tela do jogo nasce dentro do cartão e cresce com ele. Na volta, encolhe até o cartão.
+   Onde o aparelho não tem esse recurso, fica a virada antiga */
+const cresceOk=()=>!!document.startViewTransition&&!parado()
+let rolC=0,volt0=false
+function cresce(b,muda,volta){
+  const D=document.documentElement,W=innerWidth,H=innerHeight,cor=getComputedStyle(b||document.body);voo=D;D.classList.add(volta?'volt':'cresce');if(b){b.style.viewTransitionName='cartao';D.style.setProperty('--vc',cor.backgroundColor)}
+  let alvo=b,erro=null;const usadas=[];const v=document.startViewTransition(()=>{try{alvo=muda()||b}catch(e){erro=e}});let r=b&&b.getBoundingClientRect()
+  const lim=()=>{usadas.forEach(a=>a.cancel());D.classList.remove('volt','cresce');if(alvo)alvo.style.viewTransitionName='';if(b)b.style.viewTransitionName='';if(voo===D)voo=null;if(erro)throw erro}
+  v.ready.then(()=>{if(volta){if(!alvo)return;r=alvo.getBoundingClientRect()}
+    const o={duration:volta?400:480,easing:'cubic-bezier(.3,.05,.1,1)',fill:'both'},Q=[...Array(21)].map((_,i)=>{const t=i/20,m=(a,z)=>a+(z-a)*t,w=m(r.width,W),h=m(r.height,H),k=w/W;return{transform:`translate(${m(r.left,0)}px,${m(r.top,0)}px) scale(${k})`,clipPath:`inset(0 0 ${Math.max(0,H-h/k)}px 0 round ${m(22,0)/k}px)`}}),an=(q,p)=>usadas.push(D.animate(volta?p.reverse():p,{...o,pseudoElement:`::view-transition-${q}`}))
+    an(volta?'old(root)':'new(root)',Q)
+    an(volta?'new(root)':'old(root)',[{transform:'none',opacity:1},{transform:'scale(.93)',opacity:.35}])
+    an('group(cartao)',[{transform:`translate(${r.left}px,${r.top}px)`,width:r.width+'px',height:r.height+'px',borderRadius:'22px'},{transform:'none',width:W+'px',height:H+'px',borderRadius:'0px'}])
+    usadas.push(D.animate(volta?[{opacity:0},{opacity:0,offset:.35},{opacity:1,offset:.8},{opacity:1}]:[{opacity:1},{opacity:1,offset:.12},{opacity:0,offset:.55},{opacity:0}],{duration:o.duration,easing:'linear',fill:'both',pseudoElement:'::view-transition-group(cartao)'}))
+  }).catch(()=>{});v.finished.then(lim,lim)
+}
+// Entre a tela inicial e um jogo, a troca é animada; nas outras, direta
+function navega(){
+  const g=location.hash.slice(1),sai=tela;if(!sai||JOGOS[g]||PAGS[g]||voo||!cresceOk())return rota()
+  cresce(null,()=>{voo=document.documentElement;volt0=true;try{rota()}finally{volt0=false}const b=document.querySelector(`#lista [data-g="${ABAS.includes(sai)?'palavra':sai}"]`);if(!b)return
+    let r=b.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-70){b.scrollIntoView({block:'center'})}
+    document.documentElement.style.setProperty('--vc',getComputedStyle(b).backgroundColor);b.style.viewTransitionName='cartao';return b},1)
+}
 function giraCartao(b,g){
   if(voo)return;if(parado())return vai(g)
+  if(cresceOk()){som('abre');vibra(12);rolC=$('casa').scrollTop;return cresce(b,()=>{veio=true;if(location.hash!==`#${g}`)history.pushState(null,'','#'+g);rota()})}
   const d=capa(b),r=b.getBoundingClientRect(),o={duration:520,easing:'cubic-bezier(.45,.05,.2,1)',fill:'both'};voo=d;document.body.append(d);b.style.visibility='hidden';som('abre');vibra(12)
   d.firstChild.animate([{transform:'rotateY(0)'},{transform:'rotateY(180deg)'}],o)
   const fimV=()=>{if(voo!==d)return;veio=true;d.dataset.ok=1;location.hash===`#${g}`?rota():location.hash=g
@@ -127,8 +151,8 @@ function voltaCartao(g){
   const d=capa(b);d.classList.add('ja');voo=d;document.body.append(d);b.style.visibility='hidden'
   d.animate([cheia(),caixa(r)],{duration:380,easing:'cubic-bezier(.3,.7,.2,1)',fill:'both'});setTimeout(()=>{b.style.visibility='';d.remove();voo=null},385)
 }
-$('bVolta').onclick=()=>{if(veio)history.back();else if(SALA.j&&tela){location.hash='grupo'}else{history.replaceState(null,'',location.pathname+location.search);rota()}}
-addEventListener('hashchange',rota)
+$('bVolta').onclick=()=>{if(veio)history.back();else if(SALA.j&&tela){location.hash='grupo'}else{history.replaceState(null,'',location.pathname+location.search);navega()}}
+addEventListener('hashchange',navega)
 $('abas').onclick=e=>{const a=e.target.dataset.a;if(a&&a!==tela){history.replaceState(history.state,'','#'+a);rota()}}
 const jogaveis=()=>DIARIOS.filter(g=>!JOGOS[g].figura||FIG.escudo.tem().length)
 // O que conta no placar do dia: um por cartão. A Dupla é um modo dentro do Cinco letras
@@ -144,7 +168,7 @@ function casa(){
   const vis=L=>L.filter(g=>!JOGOS[g].figura||FIG.escudo.tem().length||DEV),ic={Palavras:'<path d="M3 5.500A2.500 2.500 0 0 1 5.500 3h4A2.500 2.500 0 0 1 12 5.500v4A2.500 2.500 0 0 1 9.500 12h-4A2.500 2.500 0 0 1 3 9.500zM14 5.500A2.500 2.500 0 0 1 16.500 3h2A2.500 2.500 0 0 1 21 5.500v4a2.500 2.500 0 0 1-2.500 2.500h-2A2.500 2.500 0 0 1 14 9.500zM3 16.500A2.500 2.500 0 0 1 5.500 14h13a2.500 2.500 0 0 1 2.500 2.500v2a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 18.500z"/>',Futebol:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 5.200L7.600 10.400l1.700 5.200h5.400l1.700-5.200z"/>','Mini games':'<path fill-rule="evenodd" d="M7.500 6h9A5.500 5.500 0 0 1 22 11.500l.6 5a3 3 0 0 1-5.300 2.200L15.500 16.500h-7l-1.800 2.200a3 3 0 0 1-5.300-2.200l.6-5A5.500 5.500 0 0 1 7.500 6zM7 9v1.750H5.250v1.750H7v1.750h1.750V12.500h1.750v-1.750H8.750V9zM16.500 9a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800zM18.300 12a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800z"/>'}
   const at=SECOES.some(x=>x[0]===S.sec)?S.sec:'Palavras'
   $('secs').innerHTML=SECOES.map(([t,L])=>{const V=vis(L),n=V.filter(feitoHoje).length;return `<button data-s="${t}" aria-pressed="${t===at}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[t]}</svg><span>${t}<small>${t==='Mini games'?'Solo e turma':n===V.length?'Tudo feito':`${n} de ${V.length}`}</small></span></button>`}).join('')
-  $('lista').innerHTML=`<div class="gr">${vis(SECOES.find(x=>x[0]===at)[1]).map(cartao).join('')}</div>`;$('bDes').hidden=at!=='Palavras'
+  $('lista').classList.toggle('pront',volt0);$('lista').innerHTML=`<div class="gr">${vis(SECOES.find(x=>x[0]===at)[1]).map(cartao).join('')}</div>`;$('bDes').hidden=at!=='Palavras'
 }
 const BASE=Date.UTC(2026,11,25),ABV=g=>g==='dupla'?'Dupla':JOGOS[g].nome,corDe=g=>g==='dupla'?'#2456c7':JOGOS[g].cor
 // Virou o dia com o app aberto: atualiza sozinho
@@ -452,7 +476,7 @@ function migra(x){
   if(!(x.lista>=3))for(const L of[x.dia,x.livre||{}]){const p=L.craque;if(Array.isArray(p?.p)&&p.p.length>=6&&!p.p.includes(p.alvo))p.desistiu=true}
   // Lista 4: carreiras corrigidas mudaram o número de chances; o que já tinha acabado continua acabado
   if(!(x.lista>=4)){const p=x.dia.craque;if(p&&x.hist?.[p.dia]?.craque&&Array.isArray(p.p)&&!p.p.includes(p.alvo))p.desistiu=true;if(x.livre)delete x.livre.craque}
-  return{lista:4,dia:bom(x.dia),livre:bom(x.livre),st:x.st||{},rec:x.rec||0,aba:ABAS.includes(x.aba)?x.aba:undefined,sec:SECOES.some(y=>y[0]===x.sec)?x.sec:'Palavras',moedas:x.moedas||0,bolas:Array.isArray(x.bolas)?x.bolas:['classica'],bola:x.bola||'classica',temaI:x.temaI||0,semDica:!!x.semDica,recM:x.recM&&typeof x.recM==='object'?x.recM:{},nomesI:Array.isArray(x.nomesI)&&x.nomesI.length>2?x.nomesI:undefined,mudo:!!x.mudo,viu:x.viu||{},dias:x.dias||{ult:null,seq:0},hist:x.hist||{},med:x.med||{},perfil:{nome:'',num:10,tema:'verde',modo:'auto',est:'mangas',...x.perfil},grupo:x.grupo||null,grupoR:x.grupoR,catS:Array.isArray(x.catS)?x.catS:undefined,vitG:x.vitG||0,ultV:x.ultV||0,rk:x.rk&&x.rk.geral?x.rk:undefined,vs:x.vs&&typeof x.vs==='object'?x.vs:undefined,camp:Array.isArray(x.camp)?x.camp:undefined,tgs:Array.isArray(x.tgs)?x.tgs:undefined,tgM:x.tgM,semMus:!!x.semMus,pacV:x.pacV,big:x.big&&typeof x.big==='object'?x.big:undefined,bigA:Array.isArray(x.bigA)?x.bigA:undefined,bigN:x.bigN,rarV:Array.isArray(x.rarV)?x.rarV:undefined,aviso:x.aviso||null,xp:x.xp??Object.values(x.hist||{}).flatMap(h=>Object.values(h)).reduce((a,h)=>a+(h.pt??(h.ok?60:0)),0),vis:x.vis&&typeof x.vis==='object'?Object.fromEntries(Object.entries(x.vis).filter(([,v])=>Array.isArray(v))):{}}
+  return{lista:4,dia:bom(x.dia),livre:bom(x.livre),st:x.st||{},rec:x.rec||0,aba:ABAS.includes(x.aba)?x.aba:undefined,sec:SECOES.some(y=>y[0]===x.sec)?x.sec:'Palavras',moedas:x.moedas||0,bolas:Array.isArray(x.bolas)?x.bolas:['classica'],bola:x.bola||'classica',temaI:x.temaI||0,semDica:!!x.semDica,recM:x.recM&&typeof x.recM==='object'?x.recM:{},nomesI:Array.isArray(x.nomesI)&&x.nomesI.length>2?x.nomesI:undefined,mudo:!!x.mudo,viu:x.viu||{},dias:x.dias||{ult:null,seq:0},hist:x.hist||{},med:x.med||{},perfil:{nome:'',num:10,tema:'verde',modo:'auto',est:'mangas',...x.perfil},grupo:x.grupo||null,grupoR:x.grupoR,catS:Array.isArray(x.catS)?x.catS:undefined,vitG:x.vitG||0,ultV:x.ultV||0,rk:x.rk&&x.rk.geral?x.rk:undefined,vs:x.vs&&typeof x.vs==='object'?x.vs:undefined,camp:Array.isArray(x.camp)?x.camp:undefined,tgs:Array.isArray(x.tgs)?x.tgs:undefined,tgM:x.tgM,semMus:!!x.semMus,pacV:x.pacV,cop:x.cop&&typeof x.cop==='object'?x.cop:undefined,enc:x.enc&&typeof x.enc==='object'?x.enc:undefined,rarV:Array.isArray(x.rarV)?x.rarV:undefined,aviso:x.aviso||null,xp:x.xp??Object.values(x.hist||{}).flatMap(h=>Object.values(h)).reduce((a,h)=>a+(h.pt??(h.ok?60:0)),0),vis:x.vis&&typeof x.vis==='object'?Object.fromEntries(Object.entries(x.vis).filter(([,v])=>Array.isArray(v))):{}}
 }
 function inicia(d){
   const le=k=>{try{return migra(JSON.parse(localStorage.getItem(k)))}catch{return null}}
