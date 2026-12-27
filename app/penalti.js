@@ -3,7 +3,7 @@
 const TAU=Math.PI*2,lim=(v,a,b)=>Math.max(a,Math.min(b,v)),entre=(a,b,k)=>a+(b-a)*k,suave=k=>(k=lim(k,0,1),k*k*(3-2*k)),sai3=k=>1-(1-lim(k,0,1))**3
 const GL=3.66,GA=2.44,DZ=11
 const grita=(t,cor='#fff',sub='')=>{const e=$('grito');if(!e)return;e.innerHTML=`<b style="color:${cor}">${t}</b>${sub?`<span>${sub}</span>`:''}`;e.className='';e.offsetWidth;e.className='vai'}
-const ruido=(d=1.2,v=.1)=>{if(S.mudo)return;try{AC??=new(window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.min(1,i/n*8)*(1-i/n)**1.5;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=900;f.Q.value=.6;g.gain.value=v*2;s.connect(f).connect(g).connect(AC.destination);s.start()}catch{}}
+const ruido=(d=1.2,v=.1)=>{if(S.mudo)return;try{AC??=new(window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.min(1,i/n*8)*(1-i/n)**1.5;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=900;f.Q.value=.6;g.gain.value=v*2;s.connect(f).connect(g).connect(saida());s.start()}catch{}}
 const pe=(t,s='',x='')=>{$('pe').innerHTML=`${t?`<h3>${t}</h3>`:''}${s?`<p class="dc2">${s}</p>`:''}${x}`}
 
 /* ---- Regras ---- */
