@@ -39,8 +39,8 @@ function telaPlacar(P,A,tit,sub){if(dpL().length){P=somaD(P);A=somaD(A);P=Object
   const t0=performance.now();const an=t=>{const k=lim01((t-t0-350)/800);let vivo=false;document.querySelectorAll('.plF strong').forEach(e=>{vivo=true;e.textContent=Math.round(+e.dataset.a+(e.dataset.v-e.dataset.a)*(1-(1-k)**3))});if(k<1&&vivo)requestAnimationFrame(an)};requestAnimationFrame(an);toca([[523,.3,.08],[659,.42,.08],[784,.54,.16]])}
 
 /* Tela de entrada, fora do grupo */
-function capaFesta(g){const J=MOD[g];document.body.dataset.et='capa';cascaF('',`<div class="cpF">${J.cena()}<h2>${JOGOS[g].nome}</h2><p>${J.frase}</p><ol>${J.passos.map((p,i)=>`<li style="--i:${i}"><i>${p[0]}</i><span>${p[1]}</span></li>`).join('')}</ol></div>`,`<div class="acoes cl2"><button class="bt" id="fGr">Jogar com o grupo</button><button class="bt s" id="fTr">Treinar com robôs</button></div>`)
-  $('fGr').onclick=()=>{som('abre');if(S.grupo&&GRP&&GRP.sala?.est!=='jogo')manda(()=>NET.put(`grupos/${S.grupo}/sala/jogo`,g));location.hash='grupo';fala(S.grupo?'Toque em Estou pronto e chame a turma':'Crie um grupo e mande o código',2800)};$('fTr').onclick=()=>treino(g)}
+function capaFesta(g){const J=MOD[g];document.body.dataset.et='capa';cascaF('',`<div class="cpF">${J.cena()}<h2>${JOGOS[g].nome}</h2><p>${J.frase}</p><ol>${J.passos.map((p,i)=>`<li style="--i:${i}"><i>${p[0]}</i><span>${p[1]}</span></li>`).join('')}</ol></div>`,`<div class="acoes cl2"><button class="bt" id="fGr">${S.grupo?S.sala?'Jogar na sala':'Jogar com o grupo':'Jogar com amigos'}</button><button class="bt s" id="fTr">Treinar com robôs</button></div>`)
+  $('fGr').onclick=()=>{som('abre');if(!S.grupo)return abreSala(g);if(S.grupo&&GRP&&GRP.sala?.est!=='jogo')manda(()=>NET.put(`grupos/${S.grupo}/sala/jogo`,g));location.hash='grupo';fala(S.grupo?'Toque em Estou pronto e chame a turma':'Crie um grupo e mande o código',2800)};$('fTr').onclick=()=>treino(g)}
 /* Treino: troca o servidor por três robôs neste aparelho e depois devolve o grupo de verdade */
 let guardado=null
 async function treino(g){if(guardado||NET?.demo&&S.grupo){location.hash='grupo';return fala('Escolha o jogo e toque em Estou pronto',2500)}

@@ -1,8 +1,8 @@
 {
- "v": 11,
- "nota": "Dois jogos novos: Coquetel e Encaixa. Saiu o Big Bang. Agora o cartão cresce e vira o jogo",
+ "v": 12,
+ "nota": "Sala rápida: jogue com qualquer pessoa por código. Botão de pronto sempre à vista no grupo",
  "f": {
-  "app.html": "e0b8616e514df7491c3e7935bb8efb2b7d1c9678c945985d1013b9d62593e50e",
+  "app.html": "e54764e44dcc7ec52fbdcf8175da3dda5c6e48071e28bbe538c2503f9fc15f33",
   "atualiza.js": "f221e5c3e8241d3fae79de84d2d4b87f968385fa14bd6793fc0b21339a3f7c22",
   "bicho.js": "0940a8d4ce1dddc5de5b8d536562cf3812f2485c7d517af54b5e6a83d5fc3065",
   "clubes.js": "b03d17aa547e2d783515658821303b33afe896fa468f876b4641e384c26a4949",
@@ -10,13 +10,13 @@
   "corpo.js": "96162fc575d3316baa12d0c9a60394129448fd23717d659cd7f2b65432a38ee8",
   "craques.js": "504e0019291bc7a45d3ba300b52e05f418d53219aa15d9562b7fbfdbb7e90cba",
   "extra.js": "5a669b6f7b3aa5baa12bb577ce3e43adc1cac8e038f14808a4e27068bd5a65be",
-  "festa.js": "fcc97d65f2a98293fadba57c860c94b3fb0ba99e9ef6a4e0d42a3a6e4ef2fa5b",
+  "festa.js": "8ed28d1dd30e5db8c7cb00a39c06a9c83e41d928cc67ec2bda5eaa7598424130",
   "festacont.js": "2639b9fcbd74f4213ff9f99c9536924f043654d01bab2ad0a22fc6bb53e3b14c",
-  "grupo.js": "3ba60cdead57ddc666735baff4a5f663191da3a389ad3dc38f675de8abc5642d",
+  "grupo.js": "1e505713400fc491dfa6ea9825054980e3853c94adbf91680f1f70526243d92f",
   "impostor.js": "3d2c64b0590e2202e9880bb4834b74245d012625e430f4f86f44476ea1fd6119",
   "inicio.js": "2da9091e9b63ed3090a90876bcb710e14eb66fba4f9a6d58a414a7cc6256a117",
   "jogador.js": "3834d42f6f1fddaaeec43d3b1100be4312ddd17e74435d0396b2e26cd381877b",
-  "jogo.js": "1be930152e9e965d10c04c5cfb8a47ccbcd76649acce29e416e810af91b9d046",
+  "jogo.js": "1520f2770d6e5236666a60855a4be75d9af854c5b70a8856e6bca395b367cc99",
   "jogos3.js": "40a8fae666ab8ef19d73576c8a8ea12381085335ff7505738bfaef398457dc85",
   "mais.js": "b31949d7363d6be8e8fee953b774faba0fa9d85a6cb96d3f97ed1b2ef9a10004",
   "mini.js": "6d6a3e14755b2e8b38083196e6b2abd90b6f6e2ba45437ca00a3cb5aef54ce33",
@@ -27,9 +27,10 @@
   "penalti.js": "bd85baac5f828ea314d96ee0dbfb4afa54034de20e87eab3813f4b556cdee231",
   "perfil.js": "ce15335ded265a0c35e1cacf8dee4a5a20c5ba1486acfc79c019172a126b5160",
   "quiz.js": "a324b22c35abacab2d3d9b486aa5010869b85c87e8e828e48502be62ebdb8f81",
-  "ranking.js": "8f8405202b8abff28e2a5f0bf005ebfda146febbef662ac7d328c3cf80756bc4",
+  "ranking.js": "6d52813aa185fe26cf2083f539e6d890105113a3183228d275f633189bc2c7a4",
+  "sala.js": "d22b20a0124cea107897ccb901e6a532b614bf7b688651bafeeb92706f015f63",
   "solo.js": "3155044912035cd0381b06faecbc13588b105ca53256f5c26933f550222852e0",
   "tres.js": "ab9f8809870bd15d715f7e5cfaf828d039bf15a3dc40f9fc9e709cb96402b868",
-  "turma.js": "58e671e1ab9a153dcff4fc6242136cd3a02b247963aac1ce911c0d63909046f9"
+  "turma.js": "d1e00707ca5c37e3b3f9e369b37d241e4fb37ff826d142a7c9eaf36b751cc1d3"
  }
 }
