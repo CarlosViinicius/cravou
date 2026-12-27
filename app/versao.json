@@ -1,8 +1,8 @@
 {
- "v": 13,
- "nota": "Jogos novos Relaxa e Pinta, Encaixa e Coquetel turbinados, ranking mais limpo e som mais baixo",
+ "v": 14,
+ "nota": "Jogar por código agora fica dentro de cada jogo, separado do grupo",
  "f": {
-  "app.html": "263b72851cfceae8f3ccb1f8585982008f37996f5f82e89d494cd80be9a42ab4",
+  "app.html": "a337955e38b6590976714cf4b3f7f04606bcaff4fa5c3b6705b0d7d690119689",
   "atualiza.js": "f221e5c3e8241d3fae79de84d2d4b87f968385fa14bd6793fc0b21339a3f7c22",
   "bicho.js": "0940a8d4ce1dddc5de5b8d536562cf3812f2485c7d517af54b5e6a83d5fc3065",
   "brinca.js": "c59d64256f09016bf219ab69f5e417fc48e512350f29ed583709aa0270c6bdac",
@@ -11,13 +11,13 @@
   "corpo.js": "96162fc575d3316baa12d0c9a60394129448fd23717d659cd7f2b65432a38ee8",
   "craques.js": "504e0019291bc7a45d3ba300b52e05f418d53219aa15d9562b7fbfdbb7e90cba",
   "extra.js": "4a9e8b743f5e704e8f291619cb8ef56f03412625ea0ae9705ff256377a47c85d",
-  "festa.js": "8ed28d1dd30e5db8c7cb00a39c06a9c83e41d928cc67ec2bda5eaa7598424130",
+  "festa.js": "046246989985e624b12c7a8f412981868fa1c69b4f447bf2081edf608eb5e7d8",
   "festacont.js": "2639b9fcbd74f4213ff9f99c9536924f043654d01bab2ad0a22fc6bb53e3b14c",
-  "grupo.js": "bde3a94e028906b87753f10d4843f5e5b638232b5ea7c171253d1fc3fd3bc7dd",
+  "grupo.js": "1a1229a1870e1bebb89e09bc4ae11452a9e9b7b206b62d51afa221a44e556b0c",
   "impostor.js": "3d2c64b0590e2202e9880bb4834b74245d012625e430f4f86f44476ea1fd6119",
   "inicio.js": "2da9091e9b63ed3090a90876bcb710e14eb66fba4f9a6d58a414a7cc6256a117",
   "jogador.js": "3834d42f6f1fddaaeec43d3b1100be4312ddd17e74435d0396b2e26cd381877b",
-  "jogo.js": "9eba93b5636ed36778095918d3781c739c7cd405fcbca1f4556e79d01b7902f3",
+  "jogo.js": "2b193340a8b449d3fd50d9df58678c71b27fecf2d271133110913a8b2b284e89",
   "jogos3.js": "40a8fae666ab8ef19d73576c8a8ea12381085335ff7505738bfaef398457dc85",
   "mais.js": "b31949d7363d6be8e8fee953b774faba0fa9d85a6cb96d3f97ed1b2ef9a10004",
   "mini.js": "cc1b49dcb871c19b8bf6e0cb729cd8ea8f694cfddbab419401be13916f29f121",
@@ -30,9 +30,9 @@
   "pinta.js": "99105e884a335c7c2823e0c4332751803f18ea91f57fe3b02effb9b9b9103f14",
   "quiz.js": "a324b22c35abacab2d3d9b486aa5010869b85c87e8e828e48502be62ebdb8f81",
   "ranking.js": "fd6413f4f80418b7c3897225d38c8b289b8b3879e2caa775907238a1d7b44199",
-  "sala.js": "d22b20a0124cea107897ccb901e6a532b614bf7b688651bafeeb92706f015f63",
+  "sala.js": "d0236f6b6b25025dea0876ff6d6ccdc312a995747b4352a239489ad0272b02ad",
   "solo.js": "7474bccde40b7f0143a7fce13e11cd6c055226334088ff1afc95de4ef34a9af0",
   "tres.js": "ab9f8809870bd15d715f7e5cfaf828d039bf15a3dc40f9fc9e709cb96402b868",
-  "turma.js": "d1e00707ca5c37e3b3f9e369b37d241e4fb37ff826d142a7c9eaf36b751cc1d3"
+  "turma.js": "2063efeb0f0d7cf73478f6589e03c11e84c335cacfe952205e2367cdae860258"
  }
 }

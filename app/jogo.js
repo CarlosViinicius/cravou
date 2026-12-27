@@ -93,7 +93,7 @@ function rota(){
   document.querySelectorAll('dialog[open]').forEach(d=>d.id!=='dImg'&&d.close());$('fala').textContent='';trava=ruim=false;zera()
   const L=LETRAS.includes(tela);document.body.className=tela?'emjogo j-'+tela:'lob pg-'+pag;delete document.body.dataset.et;document.body.style.setProperty('--ac',JOGOS[ABAS.includes(tela)||tela==='desafio'?'palavra':tela]?.cor||'')
   $('casa').hidden=pag!=='casa';$('grupo').hidden=pag!=='grupo';$('perfil').hidden=pag!=='perfil';$('ranking').hidden=pag!=='ranking';if(typeof MUS!=='undefined')MUS.ve();$('nav').hidden=!!tela;document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href').slice(1)===(pag==='casa'?'':pag)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('pal').hidden=$('tec').hidden=!L;$('adv').hidden=!tela||L
-  $('bVolta').hidden=!tela;$('bStats').hidden=!DIARIOS.includes(tela);$('bAjuda').hidden=!tela;$('bLuz').hidden=$('bSom').hidden=pag!=='casa'
+  $('bVolta').hidden=!tela;$('bStats').hidden=!DIARIOS.includes(tela);$('bAjuda').hidden=!tela;$('bAmg').hidden=!tela||!!SALA.j||!JOGOS_G().includes(tela);if(pag==='casa'&&typeof pintaCdC==='function')pintaCdC();$('bLuz').hidden=$('bSom').hidden=pag!=='casa'
   $('tit').textContent=tela?JOGOS[tela].nome:PAGS[pag]||APP
   const ab=ABAS.includes(tela);$('abas').hidden=!ab;if(ab){S.aba=tela;$('abas').innerHTML=ABAS.map(a=>`<button data-a="${a}" aria-pressed="${a===tela}">${JOGOS[a].aba}</button>`).join('')}
   $('adv').className='rola g-'+tela+(tela==='craque'?' craque':'')
