@@ -1,0 +1,15 @@
+// Confere app/pacotes.json contra todo o conteúdo do jogo. Uso: node ferramentas/confere.cjs [--lista]
+const fs=require('fs'),vm=require('vm'),path=require('path'),d=path.join(__dirname,'..','app')+path.sep,le=f=>fs.readFileSync(d+f,'utf8')
+const limpa=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const c=vm.createContext({limpa,console,setTimeout(){},document:{addEventListener(){}},localStorage:{pac:le('pacotes.json')},S:{},SALA:{},LISTA:process.argv.includes('--lista')})
+for(const f of['quiz.js','impostor.js','festacont.js'])vm.runInContext(le(f),c)
+const co=le('conteudo.js');vm.runInContext(co.slice(co.indexOf('const TEMAS_PAL'),co.indexOf('// Roda de letras')),c)
+vm.runInContext(le('mais.js'),c);vm.runInContext(le('pacotes.js'),c)
+c.TODOS=JSON.parse(le('pacotes.json')).p
+const n=vm.runInContext(`(()=>{const e=[],k=t=>limpa(t).replace(/[^a-z0-9]/g,'');TODOS.forEach((p,i)=>{let ok=false;try{ok=pacOk(p)}catch{}if(!ok){e.push('Pacote '+(i+1)+' ('+p.nome+') fora do formato');for(const q of['quiz','blefe','desenha','caca','impostor'])(p[q]||[]).forEach(x=>{let o=false;try{o=pacOk({nome:'x',de:'2027-01-01',[q]:[x]})}catch{}if(!o)e.push('   '+q+': '+JSON.stringify(x))})}if(i&&p.de<=TODOS[i-1].de)e.push('Data fora de ordem: '+p.nome);if((p.quiz||[]).length<12||(p.blefe||[]).length<5||(p.desenha||[]).length<12||(p.caca||[]).length<2||(p.impostor||[]).length<1)e.push('Pacote pequeno: '+p.nome)})
+conteudoAte(TODOS.length);const dup=(n,A)=>{const s={};A.forEach(x=>{const y=k(x);if(s[y])e.push(n+' repetido: '+x);s[y]=1})};dup('quiz',QUIZ.map(x=>x.q));dup('blefe',BLEFES.map(x=>x.q));dup('desenha',DESENHOS);dup('caca',TEMAS_PAL.map(x=>x.t));dup('impostor',TEMAS_IMP.map(x=>x.t))
+// perguntas parecidas: mesma resposta e metade das palavras iguais
+const pal=t=>new Set(limpa(t).split(/[^a-z0-9]+/).filter(x=>x.length>3&&!/^(qual|quais|quem|quantos|quantas|onde|fica|ficam|cidade|estado|pais|nome|chama|como|tem|clube)$/.test(x)));const b=PAC.base[0];for(let i=b;i<QUIZ.length;i++)for(let j=0;j<i;j++)if(k(QUIZ[i].o[0])===k(QUIZ[j].o[0])){const x=pal(QUIZ[i].q),y=pal(QUIZ[j].q);let z=0;x.forEach(w=>y.has(w)&&z++);if(z>1&&z/Math.max(1,Math.min(x.size,y.size))>=.5||z&&z===Math.max(x.size,y.size))e.push('quiz parecido: '+QUIZ[i].q+' <> '+QUIZ[j].q)}
+TEMAS_PAL.slice(PAC.base[3]).forEach(t=>t.p.forEach(a=>t.p.forEach(z=>{if(a!==z&&k(z).includes(k(a)))e.push('caca '+t.t+': '+a+' dentro de '+z)})));TEMAS_IMP.slice(PAC.base[4]).forEach(t=>{dup('impostor '+t.t,t.p.map(x=>x[0]))});DESENHOS.slice(PAC.base[2]).forEach(x=>{if(x!==x.trim())e.push('espaço sobrando: '+x)})
+if(LISTA){console.log(JSON.stringify({temasQuiz:[...TQOK],quiz:QUIZ.map(x=>x.q+' = '+x.o[0]),blefe:BLEFES.map(x=>x.q.replace('____',x.v)),desenha:DESENHOS,caca:TEMAS_PAL.map(x=>x.t),impostor:TEMAS_IMP.map(x=>x.t)},null,0))}
+console.log(e.length?'ERROS:\\n'+e.join('\\n'):'TUDO CERTO');console.log('Pacotes',TODOS.length,'| último:',TODOS.at(-1)?.de,'| totais: quiz',QUIZ.length,'blefe',BLEFES.length,'desenha',DESENHOS.length,'caça',TEMAS_PAL.length,'impostor',TEMAS_IMP.length);return e.length})()`,c);process.exit(n?1:0)

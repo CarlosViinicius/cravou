@@ -1,11 +1,11 @@
 // Noite de jogos, roleta, cerimônia do pódio, prêmios engraçados e galeria de desenhos
 const mbr=u=>GRP?.membros?.[u]||{nome:'Saiu'},nomeG=u=>u===EU?'Você':mbr(u).nome
 /* Começo de uma partida, com ou sem noite */
-const novaPart=g=>{const x={sem:g==='impostor'?(Math.random()*1e7|0)*100+(S.temaI||0)*2+(S.semDica?1:0):Math.random()*1e9|0};return x}
-const salaDe=(g,q,pre,n)=>{const c=pre||{...novaPart(g),g:iniG(g,q)},G={...(c.g||{})};if(G.f)G.f={...G.f,t:Math.round(agora())+2600};if(n)G.n=n;return{est:'jogo',jogo:g,n:Math.round(agora()),sem:c.sem,quem:Object.fromEntries(q.map(u=>[u,true])),...(Object.keys(G).length?{g:G}:{})}}
+const novaPart=g=>({sem:semNova(g)})
+const salaDe=(g,q,pre,n)=>{conteudoAte(pacN());const c=pre||{...novaPart(g),g:iniG(g,q)},G={...(c.g||{}),cv:pacN(),av:window.CRAVOU_V||0};if(G.f)G.f={...G.f,t:Math.round(agora())+2600};if(n)G.n=n;return{est:'jogo',jogo:g,n:Math.round(agora()),sem:c.sem,quem:Object.fromEntries(q.map(u=>[u,true])),...(Object.keys(G).length?{g:G}:{})}}
 const iniG=(g,q)=>MOD[g]?.sala0?MOD[g].sala0(q):MOD[g]?.festa?MOD[g].inicio(q):undefined
 const listaN=()=>(GRP?.sala?.g?.nL||'').split(',').filter(g=>JOGOS[g]),emNoite=()=>GRP?.sala?.g?.nL!=null
-const comecaNoite=(L,q)=>{const J=L.map(g=>({...novaPart(g),g:iniG(g,q)||null}));return salaDe(L[0],q,J[0],{L:L.join(','),i:0,q:q.join(','),J:JSON.stringify(J)})}
+const comecaNoite=(L,q)=>{conteudoAte(pacN());const J=L.map(g=>({...novaPart(g),g:iniG(g,q)||null}));return salaDe(L[0],q,J[0],{L:L.join(','),i:0,q:q.join(','),J:JSON.stringify(J)})}
 const pontosN=s=>{const N=s.g.n,P={};N.q.split(',').forEach(u=>{if(GRP.membros?.[u])P[u]=(N.p?.[u]||0)+(+s.res?.[u]?.pts||0)});return P}
 const rankN=s=>Object.entries(pontosN(s)).map(([u,pts])=>({u,m:mbr(u),pts})).sort((a,b)=>b.pts-a.pts)
 let indo=0

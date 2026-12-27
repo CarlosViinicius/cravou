@@ -83,11 +83,11 @@ function mudou(an){
 }
 const placar=s=>Object.keys(s.quem||{}).filter(u=>GRP.membros?.[u]).map(u=>({u,m:GRP.membros[u],...(s.res?.[u]||{pts:0,prog:0})})).sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.prog||0)-(a.prog||0))
 const acabouSala=s=>{const L=placar(s);return L.length>0&&(L.every(x=>x.fim)||agora()-s.n>(MOD[s.jogo]?.longo||8)*6e4)}
-function comeca(s){const g=s.jogo;if(!JOGOS[g])return;fechaTudo();MUS.para()
-  const larga=()=>{SALA.jogo=g;SALA.n=s.n;SALA.ult=0;RND=semente(s.sem);SALA.sem=s.sem;try{SALA.j=cria(g)}finally{RND=Math.random}SALA.j.sala=true;SALA.j.dia=null;S.viu[g]=1;veio=true;location.hash===`#${g}`?rota():location.hash=g}
+async function comeca(s){const g=s.jogo;if(!JOGOS[g])return;if(s.g?.av>(window.CRAVOU_V||0)&&window.CRAVOU_V)fala('Tem versão nova do Cravou. Atualize no Perfil',4000);if(s.g?.cv>PAC.d.p.length)await Promise.race([buscaPac(1),new Promise(r=>setTimeout(r,2500))]);if(GRP?.sala?.n!==s.n)return;conteudoAte(s.g?.cv??pacN());fechaTudo();MUS.para()
+  const larga=()=>{SALA.jogo=g;SALA.n=s.n;SALA.ult=0;RND=semente(s.sem);SALA.sem=s.sem;try{SALA.j=saiu(g,cria(g))}finally{RND=Math.random}marcaF(g);SALA.j.sala=true;SALA.j.dia=null;S.viu[g]=1;veio=true;location.hash===`#${g}`?rota():location.hash=g}
   if(g==='sentido'&&!window.SENTIDO){const c=document.createElement('script');c.src='sentido.js';c.onload=()=>{prepara();entradaVS(s,larga)};document.body.append(c)}else entradaVS(s,larga)}
 
-const JOGOS_G=()=>[...MINIS,...DIARIOS].filter(g=>!JOGOS[g].figura||FIG.escudo.tem().length||NET.demo)
+const JOGOS_G=()=>[...MINIS,...DIARIOS].filter(g=>!JOGOS[g].solo&&(!JOGOS[g].figura||FIG.escudo.tem().length||NET.demo))
 // Pódio: as camisas sobem no terceiro, no segundo e por último no primeiro lugar
 const TACA='<svg class="tac" viewBox="0 0 48 50" aria-hidden="true"><path d="M13 4h22v5h8c0 11-5 15-11 17-1.500 3-3.500 5-5.500 6v7h6v7H15.500v-7h6v-7c-2-1-4-3-5.500-6C10 24 5 20 5 9h8z" fill="#f0b429" stroke="#17161b" stroke-width="2.500" stroke-linejoin="round"/><path d="M18 9v9c0 3 1 6 2.500 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>'
 // Se a tela se redesenha no meio, a subida continua de onde estava
